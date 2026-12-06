@@ -48,11 +48,11 @@ async function loadMovies() {
 
             const posterImage = document.createElement("img");
            const posterFiles = {
-              1: "images/lakshmiputhra.jpeg",
-              2: "images/brundavihari.jpeg",
-              3: "images/vrushakarma.jpeg",
-              4: "images/alias rukmini.jpeg",
-              5: "images/ramayana.jpeg"
+              1: "lakshmiputhra.jpeg",
+              2: "brundavihari.jpeg",
+              3: "vrushakarma.jpeg",
+              4: "alias rukmini.jpeg",
+              5: "ramayana.jpeg"
               };
 
             posterImage.src = posterFiles[movie.id];
