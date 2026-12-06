@@ -30,8 +30,12 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        HttpServer server = HttpServer.create(
-            new InetSocketAddress(8080), 0
+        int port = Integer.parseInt(
+        System.getenv().getOrDefault("PORT", "8080")
+        );
+
+         HttpServer server = HttpServer.create(
+      new InetSocketAddress("0.0.0.0", port), 0
         );
 
         server.createContext("/api/movies", Main::handleMovies);
