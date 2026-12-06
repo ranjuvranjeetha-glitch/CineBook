@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook | Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-mark">C</span> CINE<span>BOOK</span>
+    </a>
+
+    <nav>
+        <a href="#movies">Movies</a>
+        <a href="#booking">Book tickets</a>
+        <a href="#manage">Cancel booking</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">YOUR CINEMA EXPERIENCE STARTS HERE</p>
+            <h1>Big screen.<br><span>Best seats.</span></h1>
+            <p class="hero-copy">
+                Discover movies, choose your show and reserve your seats
+                in a few simple steps.
+            </p>
+            <a class="primary-link" href="#movies">
+                Explore movies <span>→</span>
+            </a>
+        </div>
+
+        <div class="hero-ticket">
+            <div class="ticket-top">
+                <span>CINEBOOK</span>
+                <span>ADMIT ONE</span>
+            </div>
+            <div class="ticket-symbol">▶</div>
+            <div class="ticket-bottom">
+                <span>YOUR MOVIE</span>
+                <strong>YOUR MOMENT</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="movies">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">NOW SHOWING</p>
+                <h2>Choose your movie</h2>
+            </div>
+            <p class="muted">Five selected movies · Multiple show timings</p>
+        </div>
+
+        <div id="movie-list" class="movie-grid">
+            <p class="muted">Loading movies...</p>
+        </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">RESERVE YOUR SEAT</p>
+                <h2>Book tickets</h2>
+            </div>
+            <span class="step-pill">01 — 03</span>
+        </div>
+
+        <div class="booking-panel">
+            <div class="booking-controls">
+
+                <label for="movie-select">Movie</label>
+                <select id="movie-select">
+                    <option value="">Choose a movie</option>
+                </select>
+
+                <label for="show-select">Show time</label>
+                <select id="show-select" disabled>
+                    <option value="">Choose a show time</option>
+                </select>
+
+                <div class="price-note">
+                    <span>Ticket price</span>
+                    <strong id="ticket-price">₹0 <small>/ seat</small></strong>
+                </div>
+            </div>
+
+            <div class="seat-area">
+                <div class="screen">SCREEN THIS WAY</div>
+
+                <div class="seat-legend">
+                    <span><i class="legend-seat available"></i> Available</span>
+                    <span><i class="legend-seat selected"></i> Selected</span>
+                    <span><i class="legend-seat booked"></i> Booked</span>
+                </div>
+
+                <div id="seat-grid" class="seat-grid">
+                    <p class="muted">
+                        Choose a movie and show time to view seats.
+                    </p>
+                </div>
+
+                <div class="booking-summary">
+                    <div>
+                        <span>Selected seats</span>
+                        <strong id="selected-count">0</strong>
+                    </div>
+                    <div>
+                        <span>Total amount</span>
+                        <strong id="total-amount">₹0</strong>
+                    </div>
+                </div>
+
+                <button id="confirm-button"
+                    class="button button-primary" disabled>
+                    Confirm booking
+                </button>
+
+                <p id="booking-message" class="message" role="status"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section receipt-section" id="receipt-section" hidden>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">BOOKING CONFIRMED</p>
+                <h2>Your e-ticket</h2>
+            </div>
+            <span class="success-label">Confirmed</span>
+        </div>
+
+        <div class="receipt" id="receipt">
+            <div class="receipt-head">
+                <div>
+                    <span class="brand-mark">C</span>
+                    <strong>CINEBOOK</strong>
+                </div>
+                <span class="receipt-status">DEMO TICKET</span>
+            </div>
+
+            <div class="receipt-movie">
+                <p class="eyebrow">MOVIE</p>
+                <h3 id="receipt-movie"></h3>
+            </div>
+
+            <div class="receipt-details">
+                <div>
+                    <span>Booking ID</span>
+                    <strong id="receipt-id"></strong>
+                </div>
+                <div>
+                    <span>Show time</span>
+                    <strong id="receipt-show"></strong>
+                </div>
+                <div>
+                    <span>Seat number(s)</span>
+                    <strong id="receipt-seats"></strong>
+                </div>
+                <div>
+                    <span>Total amount</span>
+                    <strong id="receipt-total"></strong>
+                </div>
+            </div>
+
+            <p class="receipt-note">
+                Please keep your booking ID for reference.
+                This is a college project demo ticket.
+            </p>
+        </div>
+
+        <button id="print-button" class="button button-outline">
+            Print ticket
+        </button>
+    </section>
+
+    <section class="section cancel-section" id="manage">
+        <div class="cancel-card">
+            <div>
+                <p class="eyebrow">NEED TO CHANGE YOUR PLAN?</p>
+                <h2>Cancel a booking</h2>
+                <p class="muted">
+                    Enter the booking ID shown on your e-ticket.
+                    Cancelled seats become available again.
+                </p>
+            </div>
+
+            <div class="cancel-form">
+                <label for="cancel-id">Booking ID</label>
+                <input id="cancel-id" type="text"
+                    placeholder="Example: MTB1001">
+
+                <button id="cancel-button" class="button button-outline">
+                    Cancel booking
+                </button>
+
+                <p id="cancel-message" class="message" role="status"></p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <span>© 2026 CineBook</span>
+    <span>College project demonstration · Movie Ticket Booking System</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
